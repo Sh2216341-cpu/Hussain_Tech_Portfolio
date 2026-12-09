@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaik Nagur Hussain | Software / Frontend Developer — 3D Portfolio</title>
+  <meta
+    name="description"
+    content="3D Interactive Portfolio of Shaik Nagur Hussain, Software / Frontend Developer from Hyderabad, Telangana specializing in Python, HTML, CSS, JavaScript, Node.js, Express.js, SQL, and Aptitude."
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("snh-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Interactive 3D Background Canvas -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Shaik Nagur Hussain Home">
+        <span class="brand-cube" aria-hidden="true">
+          <span>SNH</span>
+        </span>
+        <span class="brand-text">
+          <strong>Shaik Nagur Hussain</strong>
+          <small>Software / Frontend Dev</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">3D Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          title="Toggle Dark / Light Theme"
+        >
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#skills" class="mobile-nav-link">3D Skills</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+    <div class="mobile-quick-actions">
+      <a href="tel:+917660948891" class="btn btn-primary btn-sm">Call 7660948891</a>
+      <a
+        href="https://wa.me/917660948891?text=Hi%20Shaik%20Nagur%20Hussain%2C%20I%20visited%20your%203D%20portfolio."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp btn-sm"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Hyderabad, Telangana • Open to Opportunities</span>
+          </div>
+
+          <p class="hero-greeting">Hello, I&apos;m</p>
+          <h1 class="hero-title">
+            Shaik Nagur <span class="gradient-text">Hussain</span>
+          </h1>
+          <div class="hero-role-row">
+            <span class="role-prefix">&gt;_</span>
+            <h2 class="hero-role">Software / Frontend Developer</h2>
+          </div>
+
+          <p class="hero-description">
+            I craft responsive, interactive web interfaces and full-stack applications using
+            <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong>,
+            <strong>Node.js</strong>, <strong>Express.js</strong>, <strong>Python</strong>, and
+            <strong>SQL</strong> — backed by strong analytical <strong>Aptitude</strong> and
+            clean problem-solving.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <span>Connect With Me</span>
+            </a>
+          </div>
+
+          <div class="hero-social-strip" aria-label="Quick Contact Links">
+            <a
+              href="https://github.com/Sh2216341-cpu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              title="GitHub: Sh2216341-cpu"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              <span>Sh2216341-cpu</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/shaik-hussain-0b3436373"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              title="LinkedIn Profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="mailto:sh2216341@gmail.com" class="social-chip" title="Email Shaik Nagur Hussain">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>sh2216341@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Holo Showcase Card -->
+        <div class="hero-visual reveal">
+          <div class="holo-stage" id="hero-holo-stage" data-tilt data-tilt-max="14">
+            <div class="holo-ring holo-ring-outer" aria-hidden="true"></div>
+            <div class="holo-ring holo-ring-inner" aria-hidden="true"></div>
+
+            <div class="holo-card glass-card">
+              <div class="holo-card-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="holo-badge">3D INTERACTIVE PROFILE</span>
+              </div>
+
+              <div class="holo-avatar-row">
+                <div class="avatar-3d-cube" aria-hidden="true">
+                  <div class="cube-face cube-front">SNH</div>
+                  <div class="cube-face cube-back">DEV</div>
+                  <div class="cube-face cube-right">JS</div>
+                  <div class="cube-face cube-left">PY</div>
+                  <div class="cube-face cube-top">SQL</div>
+                  <div class="cube-face cube-bottom">UI</div>
+                </div>
+                <div>
+                  <h3 class="holo-name">Shaik Nagur Hussain</h3>
+                  <p class="holo-sub">Software / Frontend Developer</p>
+                  <p class="holo-loc">Hyderabad, Telangana</p>
+                </div>
+              </div>
+
+              <pre class="code-preview" aria-label="Developer Stack Summary"><code><span class="tok-key">const</span> <span class="tok-var">developer</span> = {
+  <span class="tok-prop">name</span>: <span class="tok-str">"Shaik Nagur Hussain"</span>,
+  <span class="tok-prop">role</span>: <span class="tok-str">"Software / Frontend Developer"</span>,
+  <span class="tok-prop">location</span>: <span class="tok-str">"Hyderabad, Telangana"</span>,
+  <span class="tok-prop">stack</span>: [
+    <span class="tok-str">"Python"</span>, <span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>,
+    <span class="tok-str">"JavaScript"</span>, <span class="tok-str">"Node.js"</span>,
+    <span class="tok-str">"Express.js"</span>, <span class="tok-str">"SQL"</span>, <span class="tok-str">"Aptitude"</span>
+  ],
+  <span class="tok-prop">github</span>: <span class="tok-str">"Sh2216341-cpu"</span>
+};</code></pre>
+
+              <div class="holo-card-footer">
+                <span class="interaction-hint">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 2v4"></path>
+                    <path d="M12 18v4"></path>
+                    <path d="M4.93 4.93l2.83 2.83"></path>
+                    <path d="M16.24 16.24l2.83 2.83"></path>
+                    <path d="M2 12h4"></path>
+                    <path d="M18 12h4"></path>
+                  </svg>
+                  Drag background to orbit 3D space
+                </span>
+                <button type="button" class="scene-pulse-btn" id="pulse-3d-btn">
+                  Pulse 3D Core
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Engineering Focus -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / ABOUT &amp; FOCUS</span>
+          <h2 class="section-title">Engineering Web Experiences in 3D &amp; Full-Stack</h2>
+          <p class="section-subtitle">
+            Combining clean frontend architecture with reliable backend APIs, relational data modeling, and strong quantitative aptitude.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card bento-card bento-wide reveal" data-tilt data-tilt-max="8">
+            <div class="card-depth-inner">
+              <span class="card-tag">Developer Profile</span>
+              <h3>Who I Am</h3>
+              <p>
+                I&apos;m <strong>Shaik Nagur Hussain</strong>, a <strong>Software / Frontend Developer</strong>
+                based in <strong>Hyderabad, Telangana</strong>. I enjoy transforming ideas into fast,
+                accessible, visually engaging web applications — from pixel-precise frontend
+                layouts and interactive 3D visuals to RESTful Node.js / Express.js services,
+                Python scripts, and structured SQL databases.
+              </p>
+              <div class="bento-meta-row">
+                <div class="meta-box">
+                  <span class="meta-label">Location</span>
+                  <span class="meta-val">Hyderabad, Telangana</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">Core Focus</span>
+                  <span class="meta-val">Frontend &amp; Full-Stack</span>
+                </div>
+                <div class="meta-box">
+                  <span class="meta-label">GitHub Handle</span>
+                  <span class="meta-val">Sh2216341-cpu</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card reveal" data-tilt data-tilt-max="10">
+            <div class="card-depth-inner">
+              <div class="icon-badge icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3>Frontend Craft</h3>
+              <p>
+                Semantic <strong>HTML</strong>, modern responsive <strong>CSS</strong> (Grid, Flexbox, 3D transforms), and dynamic <strong>JavaScript</strong> DOM &amp; Canvas interactions.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card reveal" data-tilt data-tilt-max="10">
+            <div class="card-depth-inner">
+              <div class="icon-badge icon-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                </svg>
+              </div>
+              <h3>Backend &amp; SQL</h3>
+              <p>
+                Server-side routing and APIs with <strong>Node.js</strong> &amp; <strong>Express.js</strong>, automation with <strong>Python</strong>, and structured queries in <strong>SQL</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card bento-wide reveal" data-tilt data-tilt-max="8">
+            <div class="card-depth-inner">
+              <div class="bento-split">
+                <div>
+                  <span class="card-tag">Problem Solving</span>
+                  <h3>Aptitude &amp; Analytical Thinking</h3>
+                  <p>
+                    Strong foundation in logical reasoning, quantitative aptitude, and structured algorithmic debugging — helping me write cleaner JavaScript/Python logic and optimize SQL queries.
+                  </p>
+                </div>
+                <div class="aptitude-pillars">
+                  <span>Logical Reasoning</span>
+                  <span>Quantitative Analysis</span>
+                  <span>Data Structures Mindset</span>
+                  <span>Debugging Precision</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Interactive Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / TECHNICAL ARSENAL</span>
+          <h2 class="section-title">Interactive 3D Skill Constellation</h2>
+          <p class="section-subtitle">
+            Drag the 3D skill sphere or click any node to inspect capabilities across frontend, backend, database, and aptitude.
+          </p>
+        </div>
+
+        <div class="skills-showcase-layout">
+          <!-- Interactive 3D Sphere -->
+          <div class="glass-card sphere-panel reveal">
+            <div class="sphere-header">
+              <span class="sphere-badge">Interactive 3D Sphere</span>
+              <span class="sphere-instruction">Drag to rotate • Click a skill</span>
+            </div>
+            <div class="sphere-canvas-wrap">
+              <canvas id="skills-sphere-canvas" aria-label="Interactive 3D Skills Sphere"></canvas>
+            </div>
+            <div class="sphere-inspector" id="sphere-inspector">
+              <strong id="inspector-name">JavaScript</strong>
+              <p id="inspector-desc">Interactive UI behavior, ES6+ logic, async APIs, and dynamic 3D canvas rendering.</p>
+            </div>
+          </div>
+
+          <!-- Filterable 3D Skill Cards -->
+          <div class="skills-cards-wrap">
+            <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+              <button type="button" class="filter-btn active" data-filter="all">All (8)</button>
+              <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+              <button type="button" class="filter-btn" data-filter="backend">Backend &amp; SQL</button>
+              <button type="button" class="filter-btn" data-filter="core">Python &amp; Aptitude</button>
+            </div>
+
+            <div class="skills-grid" id="skills-grid">
+              <!-- Populated & enhanced cleanly in HTML for accessibility + JS filter/highlight -->
+              <article class="glass-card skill-card reveal" data-category="core" data-skill="Python" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-py">PY</span>
+                  <span class="skill-cat">Programming</span>
+                </div>
+                <h3>Python</h3>
+                <p>Clean scripting, problem-solving algorithms, data processing, and backend automation.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="frontend" data-skill="HTML" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-html">H5</span>
+                  <span class="skill-cat">Frontend</span>
+                </div>
+                <h3>HTML</h3>
+                <p>Semantic markup, accessible document structure, SEO-ready layouts, and modern web forms.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="frontend" data-skill="CSS" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-css">C3</span>
+                  <span class="skill-cat">Frontend</span>
+                </div>
+                <h3>CSS</h3>
+                <p>Responsive Grid &amp; Flexbox, 3D perspective transforms, animations, and multi-theme design tokens.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="frontend" data-skill="JavaScript" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-js">JS</span>
+                  <span class="skill-cat">Frontend</span>
+                </div>
+                <h3>JavaScript</h3>
+                <p>ES6+ modules, DOM orchestration, asynchronous fetch workflows, and interactive 3D graphics.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="backend" data-skill="Node.js" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-node">NJ</span>
+                  <span class="skill-cat">Backend</span>
+                </div>
+                <h3>Node.js</h3>
+                <p>Event-driven server runtime, modular services, file &amp; API tooling, and scalable backend logic.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="backend" data-skill="Express.js" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-express">EX</span>
+                  <span class="skill-cat">Backend</span>
+                </div>
+                <h3>Express.js</h3>
+                <p>RESTful API routing, custom middleware pipelines, request validation, and JSON endpoints.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="backend" data-skill="SQL" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-sql">DB</span>
+                  <span class="skill-cat">Database</span>
+                </div>
+                <h3>SQL</h3>
+                <p>Relational schema design, joins, aggregations, indexing basics, and structured CRUD queries.</p>
+              </article>
+
+              <article class="glass-card skill-card reveal" data-category="core" data-skill="Aptitude" data-tilt data-tilt-max="12">
+                <div class="skill-card-top">
+                  <span class="skill-icon skill-apt">AQ</span>
+                  <span class="skill-cat">Problem Solving</span>
+                </div>
+                <h3>Aptitude</h3>
+                <p>Quantitative reasoning, logical puzzles, pattern recognition, and fast analytical breakdown.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 / FEATURED BUILDS</span>
+          <h2 class="section-title">Stack-Aligned Project Concepts &amp; Builds</h2>
+          <p class="section-subtitle">
+            Projects showcasing my workflow across frontend interfaces, Express.js APIs, Python automation, and SQL data layers. View repositories on GitHub.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="glass-card project-card reveal" data-tilt data-tilt-max="9">
+            <div class="project-preview project-preview-1">
+              <div class="project-layer-3d">
+                <span>3D WebGL + CSS Perspective</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Frontend Architecture</span>
+                <span>2026</span>
+              </div>
+              <h3>Interactive 3D Developer Portfolio</h3>
+              <p>
+                Dual-theme (dark default &amp; light mode) 3D portfolio featuring a real-time interactive WebGL geometric core, 3D skill sphere, and direct Call/WhatsApp integrations.
+              </p>
+              <div class="tech-pills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>WebGL / 3D</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-text project-modal-trigger" data-project="portfolio">
+                  Inspect Details
+                </button>
+                <a href="https://github.com/Sh2216341-cpu" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card reveal" data-tilt data-tilt-max="9">
+            <div class="project-preview project-preview-2">
+              <div class="project-layer-3d">
+                <span>REST API + Relational DB</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Full-Stack Web App</span>
+                <span>Node + SQL</span>
+              </div>
+              <h3>Task &amp; Student Workflow API Hub</h3>
+              <p>
+                Full-stack task management platform with an Express.js REST API, middleware validation, SQL relational storage, and responsive JavaScript dashboard.
+              </p>
+              <div class="tech-pills">
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>SQL</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-text project-modal-trigger" data-project="taskhub">
+                  Inspect Details
+                </button>
+                <a href="https://github.com/Sh2216341-cpu" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card project-card reveal" data-tilt data-tilt-max="9">
+            <div class="project-preview project-preview-3">
+              <div class="project-layer-3d">
+                <span>Python + SQL Analytics</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Data &amp; Logic</span>
+                <span>Python + SQL</span>
+              </div>
+              <h3>Aptitude &amp; Query Practice Workbench</h3>
+              <p>
+                Interactive practice engine combining timed quantitative aptitude challenges with Python-backed scoring scripts and SQL result tracking.
+              </p>
+              <div class="tech-pills">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>HTML/CSS</span>
+                <span>Aptitude</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn-text project-modal-trigger" data-project="aptitude">
+                  Inspect Details
+                </button>
+                <a href="https://github.com/Sh2216341-cpu" target="_blank" rel="noopener noreferrer" class="btn-link">
+                  GitHub &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="github-banner glass-card reveal">
+          <div>
+            <h3>Explore More Code on GitHub</h3>
+            <p>Check out repositories, experiments, and ongoing builds by <strong>Sh2216341-cpu (Shaik Hussain)</strong>.</p>
+          </div>
+          <a
+            href="https://github.com/Sh2216341-cpu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Visit GitHub Profile
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Dedicated Call & WhatsApp Sections -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / DIRECT CONNECT</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Choose your preferred channel below — dedicated sections for direct voice calls and WhatsApp messaging, plus email, LinkedIn, and GitHub.
+          </p>
+        </div>
+
+        <!-- Dedicated Separate Sections for Call and WhatsApp -->
+        <div class="direct-comm-grid">
+          <!-- Section 1: Making Calls -->
+          <section class="glass-card comm-card comm-call reveal" id="contact-call" aria-labelledby="call-heading" data-tilt data-tilt-max="8">
+            <div class="comm-badge">Direct Voice Call Section</div>
+            <div class="comm-icon comm-icon-call" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <h3 id="call-heading">Make a Phone Call</h3>
+            <p class="comm-number">+91 7660948891</p>
+            <p class="comm-desc">
+              Prefer a quick phone conversation? Tap below to place a direct call for interviews, freelance discussions, or software development inquiries.
+            </p>
+            <div class="comm-actions">
+              <a href="tel:+917660948891" class="btn btn-call">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>Call 7660948891</span>
+              </a>
+              <button type="button" class="btn btn-outline copy-btn" data-copy="7660948891" data-label="Phone number">
+                Copy Number
+              </button>
+            </div>
+          </section>
+
+          <!-- Section 2: WhatsApp Messaging -->
+          <section class="glass-card comm-card comm-whatsapp reveal" id="contact-whatsapp" aria-labelledby="whatsapp-heading" data-tilt data-tilt-max="8">
+            <div class="comm-badge comm-badge-wa">WhatsApp Chat Section</div>
+            <div class="comm-icon comm-icon-wa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.03 2a9.94 9.94 0 0 0-8.44 15.21L2 22l4.94-1.56A9.95 9.95 0 1 0 12.03 2Zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.02 2.12 1.34 2.42 1.49.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.12.08.7-.16 1.38Z" />
+              </svg>
+            </div>
+            <h3 id="whatsapp-heading">Message on WhatsApp</h3>
+            <p class="comm-number">+91 7660948891</p>
+            <p class="comm-desc">
+              Send a quick instant message on WhatsApp. Customize your greeting below and launch the chat directly.
+            </p>
+            <div class="wa-composer">
+              <label for="wa-quick-msg" class="sr-only">Optional WhatsApp message</label>
+              <input
+                type="text"
+                id="wa-quick-msg"
+                class="wa-input"
+                placeholder="Type a quick WhatsApp message..."
+                value="Hi Shaik Nagur Hussain, I saw your 3D portfolio and would like to connect."
+              />
+            </div>
+            <div class="comm-actions">
+              <a
+                id="wa-launch-link"
+                href="https://wa.me/917660948891?text=Hi%20Shaik%20Nagur%20Hussain%2C%20I%20saw%20your%203D%20portfolio%20and%20would%20like%20to%20connect."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.03 2a9.94 9.94 0 0 0-8.44 15.21L2 22l4.94-1.56A9.95 9.95 0 1 0 12.03 2Z" />
+                </svg>
+                <span>Open WhatsApp Chat</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Email, LinkedIn, GitHub, Location -->
+        <div class="contact-details-grid">
+          <article class="glass-card info-card reveal" data-tilt data-tilt-max="10">
+            <span class="info-label">Email Address</span>
+            <a href="mailto:sh2216341@gmail.com" class="info-value">sh2216341@gmail.com</a>
+            <div class="info-actions">
+              <a href="mailto:sh2216341@gmail.com" class="btn-link">Send Email &rarr;</a>
+              <button type="button" class="mini-copy-btn copy-btn" data-copy="sh2216341@gmail.com" data-label="Email">
+                Copy
+              </button>
+            </div>
+          </article>
+
+          <article class="glass-card info-card reveal" data-tilt data-tilt-max="10">
+            <span class="info-label">LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/shaik-hussain-0b3436373"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="info-value"
+            >
+              shaik-hussain-0b3436373
+            </a>
+            <div class="info-actions">
+              <a
+                href="https://www.linkedin.com/in/shaik-hussain-0b3436373"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-link"
+              >
+                Open LinkedIn &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card info-card reveal" data-tilt data-tilt-max="10">
+            <span class="info-label">GitHub</span>
+            <a
+              href="https://github.com/Sh2216341-cpu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="info-value"
+            >
+              Sh2216341-cpu (Shaik Hussain)
+            </a>
+            <div class="info-actions">
+              <a
+                href="https://github.com/Sh2216341-cpu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-link"
+              >
+                View GitHub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card info-card reveal" data-tilt data-tilt-max="10">
+            <span class="info-label">Location</span>
+            <p class="info-value">Hyderabad, Telangana</p>
+            <div class="info-actions">
+              <span class="location-tag">India (IST / UTC+5:30)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Shaik Nagur Hussain</strong>
+        <p>Software / Frontend Developer • Hyderabad, Telangana</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:sh2216341@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/shaik-hussain-0b3436373" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Sh2216341-cpu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="tel:+917660948891">Call</a>
+        <a href="https://wa.me/917660948891" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-card modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
+      <span class="card-tag" id="modal-tag">Architecture</span>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-desc"></p>
+      <ul class="modal-highlights" id="modal-highlights"></ul>
+      <div class="modal-footer">
+        <div class="tech-pills" id="modal-tech"></div>
+        <a href="https://github.com/Sh2216341-cpu" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          Open GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
